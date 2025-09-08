@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Standard favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128x128.png">
+
+    <!-- High-resolution favicon for Retina & Mobile -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+
+    <link rel="manifest" href="site.webmanifest">
+
+	<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title> Sheanarap Foods Restaurant - Menu </title>
+    <style>
+    	body {
+    		background: linear-gradient(120deg, #0038A8, #CE1126);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-bottom: 50px;
+    	}
+    	.header {
+    		background: linear-gradient(to right, #f8b500, #ec6f66);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    	}
+    	.menu-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+         th {
+            background-color: #ec6f66;
+            color: white;
+            padding: 12x !important;
+        }
+        td {
+            padding: 10px !important;
+        }
+         .price {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+         .opening-hours {
+            background-color: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-style: italic;
+        }
+         .restaurant-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .allergens {
+            margin-top: 20px auto 0;
+            font-size: 0.9rem;
+            color: black;
+            text-align: center;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: block;
+            background: #fffbea;
+        }
+        #deliveryInfo {
+            font-size: 1rem;
+            padding: 12px 20px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        #deliveryInfo i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        .fa-truck {
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+	<div class="container">
+		<!-- Header -->
+        <div class="header text-center">
+            <i class="fas fa-bowl-rice restaurant-icon"></i>
+            <i class="fas fa-utensils restaurant-icon"></i>
+            <i class="fas fa-drumstick-bite restaurant-icon"></i>
+            <div id="restaurantName" class="display-4 fw-bold"></div>
+            <div id="ownerName" class="fs-5"></div>
+            <div id="yearEstablished" class="fs-6"></div>
+        </div>
+        
+        <!-- Menu -->
+        <div class="menu-card">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th colspan="2" id="menuTitle"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="prod1"></td>
+                        <td id="price1" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod2"></td>
+                        <td id="price2" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod3"></td>
+                        <td id="price3" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod4"></td>
+                        <td id="price4" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod5"></td>
+                        <td id="price5" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod6"></td>
+                        <td id="price6" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod7"></td>
+                        <td id="price7" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod8"></td>
+                        <td id="price8" class="price"></td>
+                    </tr>
+                     <tr>
+                        <td id="prod9"></td>
+                        <td id="price9" class="price"></td>
+                    </tr>
+                     <tr>
+                        <td id="prod10"></td>
+                        <td id="price10" class="price"></td>
+                    </tr>
+                     <tr>
+                        <td id="prod11"></td>
+                        <td id="price11" class="price"></td>
+                    </tr>
+                     <tr>
+                        <td id="prod12"></td>
+                        <td id="price12" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod13"></td>
+                        <td id="price13" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod14"></td>
+                        <td id="price14" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod15"></td>
+                        <td id="price15" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod16"></td>
+                        <td id="price16" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod17"></td>
+                        <td id="price17" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod18"></td>
+                        <td id="price18" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod19"></td>
+                        <td id="price19" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod20"></td>
+                        <td id="price20" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod21"></td>
+                        <td id="price21" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod22"></td>
+                        <td id="price22" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod23"></td>
+                        <td id="price23" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod24"></td>
+                        <td id="price24" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod25"></td>
+                        <td id="price25" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod26"></td>
+                        <td id="price26" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod27"></td>
+                        <td id="price27" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod28"></td>
+                        <td id="price28" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod29"></td>
+                        <td id="price29" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod30"></td>
+                        <td id="price30" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod31"></td>
+                        <td id="price31" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod32"></td>
+                        <td id="price32" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod33"></td>
+                        <td id="price33" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod34"></td>
+                        <td id="price34" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod35"></td>
+                        <td id="price35" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod36"></td>
+                        <td id="price36" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod37"></td>
+                        <td id="price37" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod38"></td>
+                        <td id="price38" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod39"></td>
+                        <td id="price39" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod40"></td>
+                        <td id="price40" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod41"></td>
+                        <td id="price41" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod42"></td>
+                        <td id="price42" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod43"></td>
+                        <td id="price43" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod44"></td>
+                        <td id="price44" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod45"></td>
+                        <td id="price45" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod46"></td>
+                        <td id="price46" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod47"></td>
+                        <td id="price47" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod48"></td>
+                        <td id="price48" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod49"></td>
+                        <td id="price49" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod50"></td>
+                        <td id="price50" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod51"></td>
+                        <td id="price51" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod52"></td>
+                        <td id="price52" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod53"></td>
+                        <td id="price53" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod54"></td>
+                        <td id="price54" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod55"></td>
+                        <td id="price55" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod56"></td>
+                        <td id="price56" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod57"></td>
+                        <td id="price57" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod58"></td>
+                        <td id="price58" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod59"></td>
+                        <td id="price59" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod60"></td>
+                        <td id="price60" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod61"></td>
+                        <td id="price61" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod62"></td>
+                        <td id="price62" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod63"></td>
+                        <td id="price63" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod64"></td>
+                        <td id="price64" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod65"></td>
+                        <td id="price65" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod66"></td>
+                        <td id="price66" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod67"></td>
+                        <td id="price67" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod68"></td>
+                        <td id="price68" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod69"></td>
+                        <td id="price69" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod70"></td>
+                        <td id="price70" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod71"></td>
+                        <td id="price71" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod72"></td>
+                        <td id="price72" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod73"></td>
+                        <td id="price73" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod74"></td>
+                        <td id="price74" class="price"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Business Hours -->
+        <div class="opening-hours">
+            <i class="fas fa-clock me-2"></i>
+            <span id="openingHours"></span>
+        </div>
+
+        <!-- Allergens -->
+        <div class="allergens text-center mt-3">
+        ⚠️<strong>Common Allergens:</strong> <span id="allergenList"></span>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="text-center mt-3">
+            <i class="fas fa-truck text-success me-1"></i>
+        	<span id="deliveryInfo" class="badge bg-success"></span>
+        </div>
+    </div>
+
+    <script type="py" src="main.py"></script>
+</body>
+</html>
